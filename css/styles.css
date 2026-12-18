@@ -86,8 +86,47 @@ p {
 }
 
 .intro-header {
+  position: relative;
   margin-bottom: 16px;
+  padding-top: 34px;
   text-align: center;
+}
+
+.language-switch {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--surface-control);
+}
+
+.language-button {
+  min-width: 34px;
+  min-height: 26px;
+  padding: 3px 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    color var(--transition-interactive),
+    background-color var(--transition-interactive),
+    border-color var(--transition-interactive);
+}
+
+.language-button[aria-pressed="true"] {
+  border-color: var(--surface-selected);
+  background: var(--surface-selected);
+  color: var(--text-on-accent);
 }
 
 .intro-title {
@@ -166,6 +205,7 @@ h2 {
 
 .task-button:focus-visible,
 .chip:focus-visible,
+.language-button:focus-visible,
 .copy-button:focus-visible,
 .field-input:focus-visible {
   outline: 2px solid var(--color-navy);
@@ -181,6 +221,16 @@ h2 {
 
 .task-button[aria-pressed="true"]:active,
 .chip[aria-pressed="true"]:active {
+  border-color: var(--color-navy-active);
+  background: var(--color-navy-active);
+}
+
+.language-button:active:not([aria-pressed="true"]) {
+  border-color: var(--border-hover);
+  background: var(--surface-hover);
+}
+
+.language-button[aria-pressed="true"]:active {
   border-color: var(--color-navy-active);
   background: var(--color-navy-active);
 }
@@ -202,6 +252,18 @@ h2 {
   .task-button[aria-pressed="true"]:hover:not(:disabled) {
     border-color: var(--color-navy-active);
     background: var(--color-navy-active);
+  }
+
+  .language-button:hover:not([aria-pressed="true"]) {
+    border-color: var(--border-hover);
+    background: var(--surface-hover);
+    color: var(--text-primary);
+  }
+
+  .language-button[aria-pressed="true"]:hover {
+    border-color: var(--color-navy-active);
+    background: var(--color-navy-active);
+    color: var(--text-on-accent);
   }
 
   .chip[aria-pressed="true"]:hover:not(:disabled) {
@@ -396,6 +458,10 @@ h2 {
 }
 
 @media (max-width: 767px) {
+  .intro-header {
+    padding-top: 32px;
+  }
+
   .intro-title {
     font-size: 22px;
   }

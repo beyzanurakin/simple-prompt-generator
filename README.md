@@ -1,10 +1,11 @@
 # Simple Prompt Generator
 
-Simple Prompt Generator is a responsive, browser-based tool for creating task-focused prompts for ChatGPT. Choose a task, add context and optional response preferences, then copy the generated prompt.
+Simple Prompt Generator is a responsive, bilingual browser-based tool for creating task-focused prompts for ChatGPT in English or Turkish. Choose a task, add context and optional response preferences, then copy the generated prompt.
 
 ## Features
 
 - Seven task categories with task-specific instructions and suggestions.
+- English and Turkish interface and generated prompt languages, with the choice saved in the browser.
 - Empty-by-default fields for task details, audience, format, tone, and length.
 - Suggestions can be selected as chips or replaced with custom input.
 - Prompt preview updates as details change; entered values are retained when switching tasks.
@@ -40,7 +41,8 @@ There is no backend, framework, external API, or runtime dependency.
 ├── js/
 │   ├── app.js
 │   ├── prompt-builder.js
-│   └── task-config.js
+│   ├── task-config.js
+│   └── translations.js
 ├── index.html
 ├── README.md
 └── AGENTS.md
@@ -57,7 +59,7 @@ The app uses JavaScript modules, so serve it over HTTP instead of opening `index
 
 ## How prompt generation works
 
-`js/task-config.js` defines each task's instruction, context placeholder, and suggestion values. `js/prompt-builder.js` assembles the selected task instruction with the user's non-empty context and optional preferences. `js/app.js` connects the interface, keeps field values while tasks change, and updates the preview. No prompt is sent to a server or external API.
+`js/task-config.js` defines stable task and field IDs. `js/translations.js` contains localized interface strings, task instructions, placeholders, and suggestions. `js/prompt-builder.js` assembles the selected task's localized instruction with the user's non-empty context and optional preferences. `js/app.js` connects the interface, preserves custom field values and selected suggestion meaning when switching languages, stores the language preference in `localStorage`, and updates the preview. No prompt is sent to a server or external API.
 
 ## Responsive design and mobile browsers
 
